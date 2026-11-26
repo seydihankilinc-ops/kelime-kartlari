@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kelime Kartları</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kelime Kartları">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2A2155">
+<style>
+:root{--p1:#FFFFFF;--p2:#FFF0F0;--p3:#7B4DFF;--p4:#FF8A3D;--p5:#2A2155;--pk:#FFB98A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--p1);color:var(--p5);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{position:sticky;top:0;z-index:20;background:var(--p5);color:#fff;padding:calc(10px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 10px calc(14px + env(safe-area-inset-left))}
+button{touch-action:manipulation}
+html{-webkit-text-size-adjust:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1{margin:0;font-size:17px;white-space:nowrap}
+.chips{display:flex;gap:6px}
+.chip{font-size:11px;font-weight:700;background:#ffffff22;border-radius:99px;padding:3px 8px;white-space:nowrap}
+#st{font-size:11px;color:var(--p2);opacity:.85;margin-top:2px}
+nav{display:flex;gap:6px;margin-top:8px}
+nav button{flex:1;padding:9px 4px;border:0;border-radius:11px;background:#ffffff22;color:#fff;font:700 14px inherit;cursor:pointer}
+nav button.on{background:var(--p3)}
+main{max-width:560px;margin:0 auto;padding:14px 14px calc(40px + env(safe-area-inset-bottom));overflow-x:hidden}
+.stats{display:flex;gap:8px;margin-bottom:12px}
+.stats div{flex:1;background:var(--p2);border:1px solid #7B4DFF1f;border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:var(--p3)}
+.stats b{display:block;font-size:19px;color:var(--p5)}
+
+/* ----- KART: çerçevesiz, direkt resim ----- */
+.gc{position:relative;aspect-ratio:235/400;width:100%;border-radius:18px;overflow:hidden;background:var(--p5);box-shadow:0 8px 24px #7B4DFF40;container-type:inline-size}
+.art{position:absolute;inset:0;background-size:cover;background-position:center}
+.lock .art{filter:grayscale(.92) brightness(.78)}
+.lvl,.rar{position:absolute;top:2.6cqw;font-weight:800;font-size:4.6cqw;border-radius:99px;padding:.9cqw 3cqw;line-height:1.2}
+.lvl{left:2.6cqw;background:#2A2155cc;color:#fff}
+.rar{right:2.6cqw}
+.t0{background:var(--p2);color:var(--p3)}
+.t1{background:var(--p3);color:#fff;box-shadow:inset 0 0 0 .5cqw var(--p2)}
+.t2{background:var(--p4);color:#fff}
+.t3{background:linear-gradient(100deg,var(--p4),var(--p3),var(--p4));background-size:200% 100%;color:#fff;animation:shine 3s linear infinite;box-shadow:0 0 3cqw #FF8A3Daa}
+@keyframes shine{to{background-position:-200% 0}}
+.gc.g3{box-shadow:0 8px 28px #FF8A3D60}
+.plate{position:absolute;left:0;right:0;bottom:0;padding:16cqw 4cqw 4cqw;background:linear-gradient(transparent,#2A2155f2 62%);text-align:center;color:#fff}
+.wd{font-weight:900;font-size:11cqw;line-height:1.05;text-shadow:0 .6cqw 1.6cqw #000}
+.wd.long{font-size:8cqw}
+.pr{font-size:5.6cqw;color:var(--p2);margin-top:1cqw}
+.ms{font-size:5cqw;color:var(--p4);letter-spacing:.4cqw;margin-top:1.2cqw;min-height:5.6cqw}
+.hard{display:inline-block;font-size:3.8cqw;background:var(--p4);color:#fff;border-radius:99px;padding:.4cqw 2.4cqw;margin-left:1.2cqw;letter-spacing:0}
+.spk{border:0;border-radius:99px;background:#ffffff30;color:#fff;font-size:5cqw;padding:1.2cqw 4cqw;margin-top:2cqw;cursor:pointer}
+.sm .pr,.sm .spk,.sm .ms{display:none}.sm .plate{padding-top:9cqw}.sm .wd{font-size:10cqw}.sm .wd.long{font-size:7.4cqw}
+.sm .lvl,.sm .rar{font-size:7cqw}
+.hide .plate{display:none}
+/* arka yüz */
+.back{background:linear-gradient(160deg,var(--p3),var(--p5));color:#fff}
+.back .in{height:100%;padding:5cqw;display:flex;flex-direction:column;gap:3.2cqw;overflow:auto}
+.bh{display:flex;gap:3cqw;align-items:center}
+.th{width:20cqw;height:28cqw;border-radius:3cqw;background-size:cover;background-position:center;flex:none}
+.bh .wd{font-size:8.6cqw;text-align:left}.bh .wd.long{font-size:6.4cqw}.bh .pr{font-size:5cqw;text-align:left;margin:0}
+.bh .tags{margin-top:1.4cqw;display:flex;gap:1.6cqw;flex-wrap:wrap}
+.bh .tags span{position:static;font-size:3.8cqw;font-weight:800;border-radius:99px;padding:.6cqw 2.4cqw;display:inline-block}
+.sec{background:#ffffff1a;border-radius:3.4cqw;padding:2.8cqw 3.4cqw;font-size:5.2cqw}
+.sec small{display:block;font-size:3.6cqw;letter-spacing:.4cqw;color:var(--p2);opacity:.8;margin-bottom:.8cqw;font-weight:700}
+.sec.tr{background:#FF8A3D40}.sec.tr b{font-size:8.4cqw;color:#fff;line-height:1.15}
+.sec.ex{font-style:italic}
+.sec .spk{font-size:4.4cqw;margin-top:1.2cqw;font-style:normal}
+
+.scene{perspective:1100px;max-width:320px;margin:0 auto}
+.flipper{position:relative;width:100%;aspect-ratio:235/400;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1);cursor:pointer}
+.flipper.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.bk{transform:rotateY(180deg)}
+.acts{display:flex;gap:10px;max-width:320px;margin:16px auto 0}
+.acts button{flex:1;padding:14px;border:0;border-radius:14px;font:800 16px inherit;color:#fff;cursor:pointer}
+.acts .y{background:var(--p3)}.acts .n{background:var(--p4)}
+.acts button:disabled{opacity:.6}
+.acts[hidden]{display:none}
+.hint{text-align:center;color:var(--p3);opacity:.75;font-size:12px;margin-top:10px}
+.empty{text-align:center;padding:40px 10px;color:var(--p3)}.empty .big{font-size:60px}
+.more{display:block;margin:14px auto 0;padding:12px 22px;border:0;border-radius:12px;background:var(--p4);color:#fff;font:800 15px inherit;cursor:pointer}
+.float{position:fixed;left:50%;top:40%;transform:translateX(-50%);font-size:30px;font-weight:900;color:var(--p4);text-shadow:0 2px 10px #fff;pointer-events:none;animation:up 1s ease-out forwards;z-index:50}
+@keyframes up{to{transform:translate(-50%,-90px);opacity:0}}
+/* efektler */
+.scene{position:relative}
+.spark{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;pointer-events:none;z-index:5;
+ background:radial-gradient(circle,#fff 0 30%,var(--c) 31% 100%);box-shadow:0 0 10px var(--c);animation:sp .75s ease-out forwards}
+.spark.st{border-radius:0;width:18px;height:18px;background:var(--c);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+@keyframes sp{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}}
+.glow .gc{animation:gl .75s ease-out}
+@keyframes gl{0%{box-shadow:0 0 0 0 #FFD27Acc}50%{box-shadow:0 0 0 10px #FFD27A66,0 0 40px #FF8A3D88}100%{box-shadow:0 0 0 18px #FFD27A00}}
+.miss .face:not(.bk){visibility:hidden}
+.miss .face.bk{animation:ms .7s ease-in forwards}
+.miss .gc{box-shadow:0 0 0 4px #FF3B3B,0 0 34px #FF3B3Bcc!important}
+.miss .gc::after{content:'';position:absolute;inset:0;background:#FF3B3B;opacity:0;animation:rd .7s ease-in forwards;border-radius:inherit}
+@keyframes ms{0%{opacity:1}100%{opacity:0}}
+@keyframes rd{0%{opacity:0}35%{opacity:.35}100%{opacity:.15}}
+/* koleksiyon */
+.info{background:var(--p2);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--p3);margin-bottom:12px}
+.info b{color:var(--p5)}
+.rows{display:flex;gap:6px;margin:8px 0 12px}
+.rows button{flex:1;border:0;border-radius:10px;padding:7px 2px;font:700 12px inherit;cursor:pointer;background:var(--p2);color:var(--p3)}
+.rows button.on{outline:2px solid var(--p4)}
+.rows button small{display:block;font-weight:600;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cell{cursor:pointer}
+/* oyun */
+.score{text-align:center;color:var(--p3);font-weight:700;margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:320px;margin:14px auto 0}
+.opts button{padding:13px 6px;border:0;border-radius:12px;background:var(--p2);color:var(--p5);font:700 15px inherit;cursor:pointer}
+.opts button.good{background:var(--p3);color:#fff}.opts button.bad{background:var(--p4);color:#fff}
+.qinfo{max-width:320px;margin:12px auto 0;text-align:center}
+.qinfo .tr{font-size:19px;font-weight:800;color:var(--p3)}.qinfo .ex{font-style:italic;color:var(--p5);opacity:.8;margin-top:4px}
+.next{display:block;margin:12px auto 0;padding:12px 28px;border:0;border-radius:12px;background:var(--p4);color:#fff;font:800 15px inherit;cursor:pointer}
+.qwrap{display:flex;gap:12px;align-items:stretch;max-width:420px;margin:0 auto}
+.qimg{width:38%;flex:none}.qimg .art{filter:none!important}
+.clue{flex:1;background:var(--p2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;position:relative}
+.clue small{font-size:10px;font-weight:800;letter-spacing:.5px;color:var(--p3);opacity:.8}
+.ct{font-size:16px;line-height:1.45;color:var(--p5)}.ct.ex{font-style:italic}
+.gap{color:var(--p4);font-weight:900;font-style:normal}
+.spk2{align-self:flex-start;border:0;border-radius:99px;background:var(--p3);color:#fff;padding:5px 12px;cursor:pointer;font-size:13px}
+.opts{max-width:420px}
+.bk{display:flex;gap:8px;margin-top:8px}.bk button{flex:1;border:0;border-radius:10px;padding:10px 4px;background:var(--p3);color:#fff;font:700 13px inherit;cursor:pointer}
+/* modal */
+#ov{position:fixed;inset:0;z-index:40;background:#2A2155dd;display:none;align-items:center;justify-content:center;padding:18px;flex-direction:column;gap:12px}
+#ov.on{display:flex}
+#ov .scene{width:min(86vw,330px)}
+#ov .x{border:0;background:#ffffff26;color:#fff;border-radius:99px;padding:9px 22px;font:700 14px inherit;cursor:pointer}
+</style></head><body>
+<header>
+ <div class="top"><h1>🃏 Kelime Kartları</h1><div class="chips"><span class="chip" id="c1"></span><span class="chip" id="c2"></span></div></div>
+ <div id="st">…</div>
+ <nav id="nav"><button data-t="study" class="on">Çalış</button><button data-t="coll">Koleksiyon</button><button data-t="quiz">Oyun</button></nav>
+</header>
+<main id="app"></main>
+<div id="ov"><div class="scene" id="ovc"></div><button class="x" id="ovx">Kapat</button></div>
+<script src="cards-1.js"></script><script src="cards-2.js"></script><script src="cards-3.js"></script><script src="cards-4.js"></script>
+<script>
+const CARDS=[{"n": 1, "w": "curious", "p": "kyu-rı-ıs", "t": "meraklı", "d": "wanting to know or learn about something", "e": "The cat was curious about the box.", "l": "B1"}, {"n": 2, "w": "expedition", "p": "eks-pı-di-şın", "t": "sefer, keşif gezisi", "d": "a long, organized trip to explore a place", "e": "The team started their expedition to the mountain.", "l": "B2"}, {"n": 3, "w": "realm", "p": "relm", "t": "diyar, krallık (fantastik bağlamda)", "d": "a kingdom or magical land in stories", "e": "The dragon lived in a distant realm.", "l": "C1"}, {"n": 4, "w": "stern", "p": "störn", "t": "sert, katı (mizaç)", "d": "serious and strict, not friendly or smiling", "e": "The teacher gave a stern look to the late student.", "l": "C2"}, {"n": 5, "w": "fierce", "p": "fırs", "t": "azimli, vahşi, sert", "d": "very strong, wild and aggressive", "e": "The fierce tiger roared at the hunters.", "l": "C1"}, {"n": 6, "w": "besides", "p": "bi-sayds", "t": "-den başka", "d": "in addition to something, also", "e": "Besides soup, we ordered bread and salad.", "l": "B1"}, {"n": 7, "w": "tender", "p": "ten-dır", "t": "(et için) yumuşak", "d": "soft and easy to cut or chew (about meat)", "e": "The steak was so tender that I cut it with a fork.", "l": "C1"}, {"n": 8, "w": "topped with", "p": "tapt vit", "t": "üzerinde ... ile", "d": "having something extra on the top", "e": "The ice cream was topped with nuts and chocolate.", "l": "B1"}, {"n": 9, "w": "check / bill", "p": "çek / bil", "t": "hesap", "d": "the paper that shows how much you must pay in a restaurant", "e": "Could we have the check, please?", "l": "A2"}, {"n": 10, "w": "How much do I owe you?", "p": "hau maç du ay ov yu", "t": "Ne kadar borcum var?", "d": "a polite question to ask the price you must pay", "e": "I took the books. How much do I owe you?", "l": "B1"}, {"n": 11, "w": "How do I get to...?", "p": "hau du ay get tu", "t": "...'e nasıl giderim?", "d": "a question you ask to find a place", "e": "Excuse me, how do I get to the museum?", "l": "A2"}, {"n": 12, "w": "Can I get there by bus?", "p": "ken ay get der bay bas", "t": "Oraya otobüsle gidebilir miyim?", "d": "a question you ask to find out if a bus goes to a place", "e": "Is the castle far? Can I get there by bus?", "l": "A2"}, {"n": 13, "w": "to book a room", "p": "tu buk ı rum", "t": "oda ayırtmak", "d": "to arrange a hotel room before you arrive", "e": "I want to book a room for two nights.", "l": "A2"}, {"n": 14, "w": "I'm here to check in.", "p": "aym hır tu çek in", "t": "Check-in yapmaya geldim.", "d": "a sentence you say at a hotel when you arrive", "e": "Hello, I'm here to check in. I have a reservation.", "l": "A2"}, {"n": 15, "w": "reservation", "p": "re-zır-vey-şın", "t": "rezervasyon", "d": "an arrangement to keep a table or room for you", "e": "We have a reservation for two at eight o'clock.", "l": "B1"}, {"n": 16, "w": "a view of...", "p": "ı vyu ov", "t": "...manzarası", "d": "what you can see from a place", "e": "Our room has a view of the sea.", "l": "A2"}, {"n": 17, "w": "to upgrade", "p": "tu ap-greyd", "t": "yükseltmek", "d": "to change something to a better one", "e": "The hotel upgraded us to a bigger room.", "l": "B2"}, {"n": 18, "w": "extra charge", "p": "eks-tra çarc", "t": "ek ücret", "d": "money you must pay in addition to the normal price", "e": "There is an extra charge for breakfast.", "l": "B1"}, {"n": 19, "w": "weight limit", "p": "veyt li-mit", "t": "ağırlık sınırı", "d": "the most weight that is allowed", "e": "The weight limit for each bag is 23 kilos.", "l": "B1"}, {"n": 20, "w": "height", "p": "hayt", "t": "yükseklik, boy", "d": "how tall a person or thing is", "e": "His height is one meter eighty.", "l": "A2"}, {"n": 21, "w": "weight", "p": "veyt", "t": "ağırlık, kilo", "d": "how heavy a person or thing is", "e": "The weight of my suitcase is 20 kilos.", "l": "A2"}, {"n": 22, "w": "straight", "p": "streyt", "t": "düz, dosdoğru", "d": "going in one direction without turning", "e": "Go straight and the bank is on your left.", "l": "A2"}, {"n": 23, "w": "purpose of visit", "p": "pör-pıs ov vi-zit", "t": "ziyaret amacı", "d": "the reason why you are traveling to a place", "e": "The purpose of my visit is tourism.", "l": "B1"}, {"n": 24, "w": "immigration officer", "p": "i-mi-grey-şın af-i-sır", "t": "pasaport polisi", "d": "a person at the border who checks passports", "e": "The immigration officer asked for my passport.", "l": "B2"}, {"n": 25, "w": "I'll go with...", "p": "ayl go vit", "t": "...'ı tercih ederim", "d": "a phrase you use to choose one option", "e": "I'll go with the chicken, please.", "l": "B1"}, {"n": 26, "w": "flavor", "p": "fley-vır", "t": "tat, aroma", "d": "the taste of food or drink", "e": "My favorite flavor of ice cream is strawberry.", "l": "B1"}, {"n": 27, "w": "refreshing", "p": "ri-freş-ing", "t": "ferahlatıcı", "d": "making you feel cool, fresh and full of energy", "e": "A cold lemonade is very refreshing in summer.", "l": "B2"}, {"n": 28, "w": "delicious", "p": "dı-liş-ıs", "t": "lezzetli", "d": "having a very good taste", "e": "This chocolate cake is delicious.", "l": "A2"}, {"n": 29, "w": "too much / too high", "p": "tu maç / tu hay", "t": "çok fazla / çok yüksek", "d": "more than you want or need", "e": "The price is too high. This is too much sugar for me.", "l": "A2"}, {"n": 30, "w": "Can you do it for...?", "p": "ken yu du it for", "t": "...'a yapar mısınız?", "d": "a question you ask to get a lower price", "e": "Can you do it for fifty euros?", "l": "B1"}, {"n": 31, "w": "meet in the middle", "p": "mit in dı mi-dıl", "t": "ortada buluşmak", "d": "to accept a compromise where both sides give a little", "e": "You want 50 and I want 30. Let's meet in the middle.", "l": "B2"}, {"n": 32, "w": "final offer", "p": "fay-nıl af-ır", "t": "son teklif", "d": "the last price you will accept", "e": "This is my final offer. Take it or leave it.", "l": "B1"}, {"n": 33, "w": "deal", "p": "dil", "t": "anlaşma", "d": "an agreement, especially about business or price", "e": "Fifty euros? It's a deal!", "l": "B1"}, {"n": 34, "w": "I'm a summer person.", "p": "aym ı sa-mır pör-sın", "t": "Yaz insanıyım.", "d": "a sentence that means you love summer more than other seasons", "e": "I hate the cold. I'm a summer person.", "l": "A2"}, {"n": 35, "w": "for the first time", "p": "for dı först taym", "t": "ilk kez", "d": "when something happens for the very first time", "e": "She saw the sea for the first time.", "l": "A2"}, {"n": 36, "w": "coastline", "p": "kost-layn", "t": "sahil şeridi", "d": "the edge of the land next to the sea", "e": "The coastline here is long and beautiful.", "l": "B1"}, {"n": 37, "w": "construction", "p": "kın-strak-şın", "t": "inşaat", "d": "the work of building houses, roads or bridges", "e": "The construction of the bridge took two years.", "l": "B1"}, {"n": 38, "w": "exhausting", "p": "ig-zos-ting", "t": "çok yorucu, bitkin düşüren", "d": "making you very, very tired", "e": "The long run was exhausting.", "l": "B2"}, {"n": 39, "w": "afterward", "p": "af-tır-vırd", "t": "daha sonra, ardından", "d": "at a later time, after something", "e": "We played football and ate ice cream afterward.", "l": "B1"}, {"n": 40, "w": "recover", "p": "ri-ka-vır", "t": "toparlanmak, dinlenip kendine gelmek", "d": "to become healthy or strong again", "e": "It takes a week to recover from the flu.", "l": "B1"}, {"n": 41, "w": "trick", "p": "trik", "t": "püf noktası, yöntem", "d": "a clever way to do something easily", "e": "Here is a trick to open the jar easily.", "l": "B1"}, {"n": 42, "w": "push through", "p": "puş tru", "t": "zorlayarak devam etmek", "d": "to continue working even though it is hard", "e": "I was tired, but I pushed through and finished.", "l": "C1"}, {"n": 43, "w": "irregular", "p": "i-re-gyu-lır", "t": "düzensiz", "d": "not happening at the same time every day, not even", "e": "My sleep is irregular this month.", "l": "B2"}, {"n": 44, "w": "stress", "p": "stres", "t": "stres", "d": "a feeling of worry because of too much pressure", "e": "Work stress makes me tired.", "l": "B1"}, {"n": 45, "w": "deputy manager", "p": "di-pyu-ti me-ni-cır", "t": "yardımcı yönetici", "d": "a person who helps the manager and takes their place", "e": "The deputy manager answered my email.", "l": "C1"}, {"n": 46, "w": "pressure", "p": "pre-şır", "t": "baskı", "d": "the feeling that you must do something well or quickly", "e": "I feel a lot of pressure before exams.", "l": "B1"}, {"n": 47, "w": "switch off", "p": "sviç af", "t": "(işten) kopmak", "d": "to stop thinking about work and relax", "e": "On weekends, I switch off from work.", "l": "B1"}, {"n": 48, "w": "make time for...", "p": "meyk taym for", "t": "...için zaman ayırmak", "d": "to find time for something important", "e": "I make time for my family every evening.", "l": "B1"}, {"n": 49, "w": "disconnect", "p": "dis-kı-nekt", "t": "bağlantıyı kesmek, kopmak", "d": "to stop being connected to something, like work or the internet", "e": "I disconnect from my phone on holiday.", "l": "B2"}, {"n": 50, "w": "memories", "p": "me-mı-riz", "t": "anılar", "d": "things from the past that you remember", "e": "I have wonderful memories of my childhood.", "l": "B1"}, {"n": 51, "w": "impressive", "p": "im-pre-siv", "t": "etkileyici", "d": "making you admire something because it is very good", "e": "Her dance was really impressive.", "l": "B1"}, {"n": 52, "w": "advanced", "p": "ıd-vanst", "t": "ileri seviye", "d": "at a high level, not for beginners", "e": "This is an advanced English class.", "l": "B1"}, {"n": 53, "w": "quite", "p": "kvayt", "t": "epey, oldukça", "d": "rather, to a fairly high degree", "e": "The soup is quite hot.", "l": "A2"}, {"n": 54, "w": "probably", "p": "pra-bıb-li", "t": "muhtemelen", "d": "very likely, but not completely sure", "e": "It will probably rain tomorrow.", "l": "A2"}, {"n": 55, "w": "busy career", "p": "bi-zi kı-rir", "t": "yoğun kariyer/meslek hayatı", "d": "a working life with a lot of work and little free time", "e": "She has a busy career as a doctor.", "l": "B1"}, {"n": 57, "w": "rushed", "p": "raşt", "t": "telaşlı, aceleyle geçen", "d": "done in a hurry, with no time to relax", "e": "My morning was rushed. I ran to the bus.", "l": "B2"}, {"n": 58, "w": "energy levels", "p": "e-nır-ci le-vılz", "t": "enerji seviyesi", "d": "how much power and strength you feel you have", "e": "My energy levels are low in the afternoon.", "l": "B1"}, {"n": 59, "w": "efficient", "p": "ı-fi-şınt", "t": "verimli", "d": "working well without wasting time or energy", "e": "The chef is very efficient in the kitchen.", "l": "B2"}, {"n": 60, "w": "drop off", "p": "drap af", "t": "(birini bir yere) bırakmak", "d": "to take someone to a place and leave them there", "e": "I drop my son off at school at eight.", "l": "B1"}, {"n": 61, "w": "adjusting", "p": "ı-cas-ting", "t": "alışmak, uyum sağlamak", "d": "slowly getting used to a new situation", "e": "He is still adjusting to his new city.", "l": "B2"}, {"n": 62, "w": "so far", "p": "sou far", "t": "şimdiye kadar", "d": "until now", "e": "So far, the trip has been great.", "l": "B1"}, {"n": 63, "w": "shift gears", "p": "şift gırz", "t": "konuyu/durumu değiştirmek", "d": "to change the way you do or talk about something", "e": "Let's shift gears and talk about money.", "l": "C1"}, {"n": 64, "w": "evening routine", "p": "iv-ning ru-tin", "t": "akşam rutini", "d": "the things you usually do every evening", "e": "My evening routine is dinner, a shower and a book.", "l": "B1"}, {"n": 65, "w": "pick up (someone)", "p": "pik ap", "t": "(birini bir yerden) almak", "d": "to go to a place and take a person with you", "e": "I will pick you up at the airport.", "l": "A2"}, {"n": 66, "w": "do their own thing", "p": "du der own ting", "t": "kendi işine bakmak", "d": "to do what you like without following others", "e": "On Sundays, everyone in my family does their own thing.", "l": "B2"}, {"n": 67, "w": "replace", "p": "ri-pleys", "t": "değiştirmek, yerine koymak", "d": "to put a new thing in the place of an old one", "e": "I need to replace the batteries.", "l": "B1"}, {"n": 68, "w": "stretching", "p": "stre-çing", "t": "esneme (egzersiz)", "d": "moving your body to make your muscles longer", "e": "Stretching in the morning feels great.", "l": "B2"}, {"n": 69, "w": "update", "p": "ap-deyt", "t": "güncellemek", "d": "to make something newer, or to give the latest information", "e": "Please update your phone.", "l": "B1"}, {"n": 70, "w": "from now on", "p": "from nau on", "t": "bundan sonra, bundan böyle", "d": "starting now and continuing in the future", "e": "From now on, I will go to bed early.", "l": "B1"}, {"n": 71, "w": "in your opinion", "p": "in yor ı-pin-yın", "t": "sence, senin fikrine göre", "d": "according to what you think", "e": "In your opinion, which dress is better?", "l": "A2"}, {"n": 72, "w": "curiosity", "p": "kyu-ri-a-si-ti", "t": "merak", "d": "the strong wish to know or learn something", "e": "Curiosity makes children ask many questions.", "l": "B2"}, {"n": 73, "w": "out of curiosity", "p": "aut ov kyu-ri-a-si-ti", "t": "merak ettiğim için", "d": "because you want to know, not for a special reason", "e": "Out of curiosity, how old is this building?", "l": "B2"}, {"n": 74, "w": "limitless", "p": "li-mit-lis", "t": "sınırsız", "d": "without any end or limit", "e": "Children have limitless imagination.", "l": "C1"}, {"n": 75, "w": "apologize", "p": "ı-pa-lı-cayz", "t": "özür dilemek", "d": "to say you are sorry", "e": "I apologized for breaking the vase.", "l": "B1"}, {"n": 76, "w": "communication", "p": "kı-myu-ni-key-şın", "t": "iletişim", "d": "sharing information or feelings with other people", "e": "Good communication helps in every relationship.", "l": "B1"}, {"n": 77, "w": "misunderstanding", "p": "mis-an-dır-stend-ing", "t": "yanlış anlaşılma", "d": "when people understand something in a wrong way", "e": "It was just a misunderstanding.", "l": "B2"}, {"n": 78, "w": "forgive", "p": "for-giv", "t": "affetmek", "d": "to stop being angry with someone", "e": "She forgave her friend for being late.", "l": "B1"}, {"n": 79, "w": "resolve", "p": "ri-zalv", "t": "çözmek (sorunu)", "d": "to find a solution to a problem", "e": "They resolved the problem by talking.", "l": "B2"}, {"n": 80, "w": "minor", "p": "may-nır", "t": "önemsiz, küçük (sorun için)", "d": "small and not important or serious", "e": "It's only a minor scratch on the car.", "l": "B2"}, {"n": 81, "w": "through", "p": "tru", "t": "aracılığıyla, yoluyla", "d": "from one side or end to the other, or by using something", "e": "The train goes through a long tunnel.", "l": "B1"}, {"n": 82, "w": "realize", "p": "ri-ya-layz", "t": "fark etmek, anlamak", "d": "to suddenly understand or notice something", "e": "I realized I left my keys at home.", "l": "B1"}, {"n": 83, "w": "mistake", "p": "mis-teyk", "t": "hata", "d": "something you do that is wrong", "e": "I made a mistake in the exam.", "l": "A2"}, {"n": 84, "w": "approach", "p": "ı-proç", "t": "yaklaşım, yöntem", "d": "a way of dealing with something", "e": "We need a new approach to this problem.", "l": "B2"}, {"n": 85, "w": "situation", "p": "si-çu-ey-şın", "t": "durum", "d": "all the things that are happening at a certain time and place", "e": "The situation in the kitchen was terrible.", "l": "B1"}, {"n": 86, "w": "tension", "p": "ten-şın", "t": "gerginlik", "d": "a nervous or angry feeling between people", "e": "There was tension between the two brothers.", "l": "B2"}, {"n": 87, "w": "last (fiil)", "p": "lest", "t": "sürmek, devam etmek", "d": "to continue for a period of time", "e": "The meeting lasted two hours.", "l": "B1"}, {"n": 88, "w": "fade away", "p": "feyd ı-vey", "t": "kaybolmak, azalmak", "d": "to slowly become weaker and then disappear", "e": "The sound faded away in the distance.", "l": "C1"}, {"n": 89, "w": "smooth out", "p": "smuth aut", "t": "kendiliğinden düzelmek", "d": "to become better or easier without much effort", "e": "Don't worry. Things will smooth out.", "l": "C1"}, {"n": 90, "w": "would (geçmişteki gelecek)", "p": "vud", "t": "-eceğini (geçmişte inanılan gelecek)", "d": "used to talk about the future from a point in the past", "e": "When I was little, I thought I would be an astronaut.", "l": "B2"}, {"n": 91, "w": "quality time", "p": "kwa-lı-ti taym", "t": "kaliteli zaman", "d": "time you spend with someone, giving them your full attention", "e": "We spend quality time together on Sundays.", "l": "B2"}, {"n": 92, "w": "mindset", "p": "mayn-set", "t": "bakış açısı, zihniyet", "d": "the way a person thinks about things", "e": "A positive mindset helps you learn faster.", "l": "C1"}, {"n": 93, "w": "patient", "p": "pey-şınt", "t": "sabırlı", "d": "able to wait or accept problems calmly", "e": "The teacher was very patient with the kids.", "l": "B1"}, {"n": 94, "w": "mentor", "p": "men-tor", "t": "rehber, akıl hocası", "d": "an experienced person who gives advice to a younger person", "e": "My mentor taught me everything about the job.", "l": "C1"}, {"n": 95, "w": "precision", "p": "pri-si-jın", "t": "hassasiyet, kesinlik", "d": "the quality of being exact and correct", "e": "The watchmaker works with great precision.", "l": "C1"}, {"n": 96, "w": "line of work", "p": "layn ov vörk", "t": "meslek alanı", "d": "the kind of job or field you work in", "e": "What line of work are you in?", "l": "B2"}, {"n": 97, "w": "meaningful", "p": "mi-ning-fıl", "t": "anlamlı", "d": "having an important and special meaning", "e": "The old gift was very meaningful to him.", "l": "B2"}, {"n": 98, "w": "tend to", "p": "tend tu", "t": "eğiliminde olmak", "d": "to usually do something, to often do something", "e": "I tend to wake up early.", "l": "B1"}, {"n": 99, "w": "in practice", "p": "in prek-tis", "t": "pratikte, uygulamada", "d": "in real life, when you actually do it", "e": "The plan looks good, but in practice it is hard.", "l": "B2"}, {"n": 100, "w": "colleague", "p": "ka-lig", "t": "meslektaş", "d": "a person you work with", "e": "My colleague helped me with the report.", "l": "B1"}, {"n": 101, "w": "haven't had the chance to...", "p": "he-vınt hed dı çens tu", "t": "fırsat bulamadım", "d": "to not have the time or opportunity to do something yet", "e": "I haven't had the chance to visit my friend yet.", "l": "B1"}, {"n": 102, "w": "landscape", "p": "lend-skeyp", "t": "manzara (doğa resmi)", "d": "a wide view of land, or a painting of the countryside", "e": "I could draw landscapes.", "l": "B1"}, {"n": 103, "w": "instrument", "p": "in-strı-mınt", "t": "(müzik) enstrümanı", "d": "an object you play to make music, like a guitar or violin", "e": "I want to learn an instrument.", "l": "A2"}, {"n": 104, "w": "could (hipotetik)", "p": "kud", "t": "-ebilirim (varsayımsal, mümkün)", "d": "used to talk about something that is possible but not certain", "e": "Maybe I could draw or make music.", "l": "B1"}, {"n": 105, "w": "excite", "p": "ik-sayt", "t": "heyecanlandırmak", "d": "to make someone feel very happy and full of energy", "e": "Which one excites you more?", "l": "B1"}, {"n": 106, "w": "dizzy", "p": "di-zi", "t": "başı dönen, sersemlemiş", "d": "feeling that everything is turning around you", "e": "I feel dizzy.", "l": "B1"}, {"n": 107, "w": "painkiller", "p": "peyn-ki-lır", "t": "ağrı kesici", "d": "a medicine that stops or reduces pain", "e": "I took a painkiller for my headache.", "l": "B1"}, {"n": 108, "w": "symptom", "p": "simp-tım", "t": "belirti", "d": "a sign that shows you may have an illness", "e": "What are your symptoms?", "l": "B1"}, {"n": 109, "w": "hilarious", "p": "hı-ler-i-ıs", "t": "çok komik", "d": "extremely funny", "e": "Haha, that's hilarious!", "l": "B2"}, {"n": 110, "w": "flexible", "p": "flek-sı-bıl", "t": "esnek", "d": "able to bend easily, or able to change plans easily", "e": "Being flexible is a nice quality.", "l": "B1"}, {"n": 111, "w": "since childhood", "p": "sins çayld-hud", "t": "çocukluğundan beri", "d": "from the time you were a child until now", "e": "I've been a fan since childhood.", "l": "B1"}, {"n": 112, "w": "introduce (someone) to", "p": "in-trı-dyus tu", "t": "tanıtmak, aktarmak", "d": "to help someone know a person or try something for the first time", "e": "My friend introduced me to chess.", "l": "B1"}, {"n": 113, "w": "determination", "p": "di-tör-mi-ney-şın", "t": "kararlılık", "d": "the strong wish to do something even when it is difficult", "e": "I love that determination!", "l": "B2"}, {"n": 114, "w": "get a say", "p": "get ı sey", "t": "söz hakkı olmak", "d": "to have the right to give your opinion in a decision", "e": "At work, I sometimes get a say in big decisions.", "l": "B2"}, {"n": 115, "w": "go along with", "p": "go ı-long vit", "t": "uymak, katılmak", "d": "to accept an idea or plan, often without arguing", "e": "I usually go along with my friends' plans.", "l": "B2"}, {"n": 116, "w": "by the time", "p": "bay dı taym", "t": "-diğinde, -dığı zaman", "d": "before or at the moment something happens", "e": "By the time I arrived, the train had left.", "l": "B1"}, {"n": 117, "w": "disappointed", "p": "dis-ı-poyn-tıd", "t": "hayal kırıklığına uğramış", "d": "unhappy because something was not as good as you hoped", "e": "I felt a bit disappointed.", "l": "A2"}, {"n": 118, "w": "reasoning", "p": "ri-zı-ning", "t": "gerekçe, mantık", "d": "the way of thinking that explains why you believe something", "e": "I understood his reasoning.", "l": "B2"}, {"n": 119, "w": "client", "p": "klay-ınt", "t": "müvekkil, müşteri", "d": "a person who pays a lawyer or a company for help", "e": "The client was waiting.", "l": "B1"}, {"n": 130, "w": "ladder", "p": "le-dır", "t": "(taşınabilir) merdiven", "d": "a tool with steps that you climb to reach high places", "e": "He climbed the ladder to pick apples.", "l": "A2"}, {"n": 131, "w": "goat herder", "p": "gout hör-dır", "t": "keçi çobanı", "d": "a person who looks after goats", "e": "Peter is the goat herder of the village.", "l": "B1"}, {"n": 132, "w": "gladly", "p": "gled-li", "t": "seve seve, memnuniyetle", "d": "happily and willingly", "e": "She gladly agreed to help.", "l": "B2"}, {"n": 133, "w": "grazing among the bushes", "p": "grey-zing ı-mang dı bu-şız", "t": "çalıların arasında otlayarak", "d": "eating grass and plants between small trees", "e": "The goats were grazing among the bushes.", "l": "B2"}, {"n": 134, "w": "flake", "p": "fleyk", "t": "(kar) tanesi", "d": "a small, thin, flat piece of something, like snow", "e": "A snowflake landed on her hand.", "l": "B2"}, {"n": 135, "w": "sink", "p": "sink", "t": "batmak, çökmek", "d": "to go down below the surface of water, snow or mud", "e": "Her feet began to sink into the snow.", "l": "B1"}, {"n": 136, "w": "as...as", "p": "ez...ez", "t": "kadar (karşılaştırma)", "d": "used to say two things are equal in some way", "e": "He is as tall as his brother.", "l": "A2"}, {"n": 137, "w": "shivered", "p": "şi-vırd", "t": "titredi (soğuktan)", "d": "shook a little because of cold or fear", "e": "She shivered in the cold wind.", "l": "B2"}, {"n": 138, "w": "greeted", "p": "gri-tıd", "t": "selamladı", "d": "said hello to someone when they arrived", "e": "The old man greeted her warmly.", "l": "B1"}, {"n": 139, "w": "blind", "p": "blaynd", "t": "kör", "d": "not able to see", "e": "The blind man crossed the street with his grandson.", "l": "B1"}, {"n": 140, "w": "attentively", "p": "ı-ten-tiv-li", "t": "dikkatle", "d": "carefully, giving all your attention", "e": "She listened attentively to his words.", "l": "B2"}, {"n": 141, "w": "during", "p": "dyu-ring", "t": "süresince", "d": "from the beginning to the end of a period of time", "e": "She stayed quiet during the storm.", "l": "A2"}, {"n": 142, "w": "attention", "p": "ı-ten-şın", "t": "dikkat", "d": "the act of watching, listening or thinking carefully", "e": "Pay attention to the path.", "l": "A2"}, {"n": 143, "w": "manner", "p": "me-nır", "t": "tarz, biçim", "d": "the way someone does something or behaves", "e": "He spoke in a gentle manner.", "l": "B2"}, {"n": 144, "w": "she hadn't had such fun", "p": "şi he-dınt hed saç fan", "t": "bu kadar eğlenmemişti", "d": "she had not enjoyed herself this much before", "e": "She hadn't had such fun in years.", "l": "B1"}, {"n": 145, "w": "went downstairs", "p": "vent daun-sterz", "t": "aşağı indi", "d": "walked to a lower floor of a building", "e": "She went downstairs to see the goats.", "l": "A2"}, {"n": 146, "w": "till", "p": "til", "t": "-e kadar (until ile aynı)", "d": "until; up to a certain time", "e": "She waited till evening.", "l": "B1"}, {"n": 147, "w": "couch", "p": "kauç", "t": "kanepe", "d": "a long soft seat for two or more people; a sofa", "e": "The old man sat on the couch.", "l": "B1"}, {"n": 148, "w": "aloud", "p": "ı-laud", "t": "yüksek sesle", "d": "in a voice that other people can hear", "e": "She read the letter aloud.", "l": "B2"}, {"n": 149, "w": "appetite", "p": "e-pı-tayt", "t": "iştah", "d": "the feeling that you want to eat", "e": "Mountain air gave her a big appetite.", "l": "B1"}, {"n": 150, "w": "all at once", "p": "ol et vans", "t": "birdenbire, aniden", "d": "suddenly; or all together at the same moment", "e": "All at once, the door opened.", "l": "B1"}, {"n": 151, "w": "trembled the whole time", "p": "trem-bıld dı houl taym", "t": "sürekli titredi", "d": "shook all the time because of fear", "e": "Her hands trembled the whole time.", "l": "B2"}, {"n": 152, "w": "I will do as you wish", "p": "ay vil du ez yu viş", "t": "istediğin gibi yapacağım", "d": "I will do the thing you want", "e": "Don't worry, I will do as you wish.", "l": "B1"}, {"n": 153, "w": "thick sack", "p": "thik sek", "t": "kalın/dolu torba, çuval", "d": "a big, full bag made of strong cloth", "e": "Peter carried a thick sack of bread and cheese.", "l": "B1"}, {"n": 154, "w": "she can stay then", "p": "şi ken stey den", "t": "o zaman (o halde) kalabilir", "d": "in that case, she is allowed to stay", "e": "If she wants to, she can stay then.", "l": "B1"}, {"n": 155, "w": "for (bağlaç, \"çünkü\")", "p": "for", "t": "çünkü (nadir, edebi/kitabi kullanım)", "d": "because (formal or old-fashioned)", "e": "He left early, for he was tired.", "l": "C1"}, {"n": 156, "w": "father-in-law", "p": "fa-dır in lo", "t": "kayınpeder", "d": "the father of your wife or husband", "e": "We went in my father-in-law's car.", "l": "B1"}, {"n": 157, "w": "board (bir uçağa/araca binmek)", "p": "bord", "t": "(uçağa/gemiye/otobüse) binmek", "d": "to get on a plane, ship, train or bus", "e": "We boarded the flight just in time.", "l": "B1"}, {"n": 158, "w": "fast (zarf, \"hızlı\")", "p": "fest", "t": "hızlıca (zaten zarf, -ly almaz)", "d": "quickly; at high speed", "e": "Please drive fast, we're late.", "l": "A1"}, {"n": 169, "w": "become", "p": "bi-kam", "t": "olmak, dönüşmek", "d": "to begin to be something", "e": "He became a lawyer.", "l": "A2"}, {"n": 170, "w": "mean", "p": "min", "t": "anlamına gelmek", "d": "to have a meaning; to say something in another way", "e": "What does this word mean?", "l": "A2"}, {"n": 171, "w": "begin", "p": "bi-gin", "t": "başlamak", "d": "to start", "e": "The meeting will begin soon.", "l": "A1"}, {"n": 172, "w": "believe", "p": "bi-liv", "t": "inanmak", "d": "to think that something is true", "e": "I believe you.", "l": "A2"}, {"n": 173, "w": "bring", "p": "bring", "t": "getirmek", "d": "to take something or someone with you to a place", "e": "Bring your ID card.", "l": "A1"}, {"n": 174, "w": "happen", "p": "he-pın", "t": "olmak, gerçekleşmek", "d": "to take place, often without being planned", "e": "What happened here?", "l": "A2"}, {"n": 175, "w": "lose", "p": "luz", "t": "kaybetmek", "d": "to not have something any more, or not be able to find it", "e": "I don't want to lose this file again.", "l": "A2"}, {"n": 176, "w": "include", "p": "in-klud", "t": "dahil etmek", "d": "to have something as a part of the whole", "e": "The price includes breakfast.", "l": "A2"}, {"n": 177, "w": "continue", "p": "kın-ti-nyu", "t": "devam etmek", "d": "to keep doing something without stopping", "e": "Let's continue tomorrow.", "l": "A2"}, {"n": 178, "w": "set", "p": "set", "t": "ayarlamak, kurmak", "d": "to put something in a position, or prepare it for use", "e": "Set an alarm for 7 AM.", "l": "B1"}, {"n": 188, "w": "offer", "p": "a-fır", "t": "teklif etmek", "d": "to say you are ready to give something to someone", "e": "They offered me a job.", "l": "A2"}, {"n": 189, "w": "remember", "p": "ri-mem-bır", "t": "hatırlamak", "d": "to keep something in your mind, or bring it back to your mind", "e": "I don't remember his name.", "l": "A1"}, {"n": 190, "w": "consider", "p": "kın-si-dır", "t": "düşünmek, göz önünde bulundurmak", "d": "to think carefully about something before deciding", "e": "Please consider my offer.", "l": "B1"}, {"n": 191, "w": "appear", "p": "ı-pir", "t": "görünmek, ortaya çıkmak", "d": "to start to be seen; to come into view", "e": "He suddenly appeared at the door.", "l": "B1"}, {"n": 192, "w": "serve", "p": "störv", "t": "hizmet etmek", "d": "to give food or drinks to people, or to help customers", "e": "This restaurant serves great kebab.", "l": "A2"}, {"n": 193, "w": "die", "p": "day", "t": "ölmek", "d": "to stop living", "e": "The plant died.", "l": "A2"}, {"n": 194, "w": "expect", "p": "iks-pekt", "t": "beklemek (umut olarak)", "d": "to think that something will happen", "e": "I expect a call from him today.", "l": "B1"}, {"n": 195, "w": "build", "p": "bild", "t": "inşa etmek", "d": "to make something by putting parts together", "e": "They are building a new house.", "l": "A2"}, {"n": 196, "w": "fall", "p": "fol", "t": "düşmek", "d": "to go down to the ground suddenly", "e": "Be careful, don't fall.", "l": "A2"}, {"n": 197, "w": "reach", "p": "riç", "t": "ulaşmak", "d": "to arrive at a place, or to stretch out your hand to touch something", "e": "We reached the hotel at noon.", "l": "B1"}, {"n": 198, "w": "kill", "p": "kil", "t": "öldürmek", "d": "to make a person, animal or plant die", "e": "The cold killed the plants.", "l": "A2"}, {"n": 199, "w": "remain", "p": "ri-meyn", "t": "kalmak, devam etmek", "d": "to stay in the same place or condition", "e": "The situation remains the same.", "l": "B2"}, {"n": 200, "w": "suggest", "p": "sı-gest", "t": "önermek", "d": "to give an idea or plan for someone to think about", "e": "I suggest we leave early.", "l": "B1"}, {"n": 201, "w": "raise", "p": "reyz", "t": "kaldırmak, büyütmek", "d": "to lift something up, or to look after children until they grow up", "e": "Raise your hand if you know the answer.", "l": "B1"}, {"n": 202, "w": "pass", "p": "pes", "t": "geçmek", "d": "to go past something, or to give something to someone", "e": "Pass me the salt, please.", "l": "A2"}, {"n": 203, "w": "sell", "p": "sel", "t": "satmak", "d": "to give something to someone for money", "e": "They sell fresh fish here.", "l": "A1"}, {"n": 204, "w": "require", "p": "ri-kvayr", "t": "gerektirmek", "d": "to need something", "e": "This job requires patience.", "l": "B2"}, {"n": 205, "w": "report", "p": "ri-port", "t": "rapor etmek, bildirmek", "d": "to tell someone in authority about something", "e": "I need to report this problem.", "l": "B1"}, {"n": 206, "w": "decide", "p": "di-sayd", "t": "karar vermek", "d": "to choose what to do after thinking", "e": "We decided to go to Europe.", "l": "A2"}, {"n": 207, "w": "pull", "p": "pul", "t": "çekmek", "d": "to move something towards you", "e": "Pull the door, don't push.", "l": "B1"}, {"n": 208, "w": "return", "p": "ri-törn", "t": "dönmek, geri vermek", "d": "to come or go back, or to give something back", "e": "I'll return the book tomorrow.", "l": "A2"}, {"n": 209, "w": "explain", "p": "iks-pleyn", "t": "açıklamak", "d": "to make something clear and easy to understand", "e": "Can you explain this again?", "l": "A2"}, {"n": 210, "w": "hope", "p": "houp", "t": "umut etmek", "d": "to want something to happen and believe it may happen", "e": "I hope you feel better soon.", "l": "A2"}, {"n": 211, "w": "develop", "p": "di-ve-lıp", "t": "geliştirmek", "d": "to grow, or to make something grow and become better", "e": "We're developing a new app.", "l": "B1"}, {"n": 212, "w": "carry", "p": "ke-ri", "t": "taşımak", "d": "to hold something and take it with you", "e": "Can you carry this bag?", "l": "A2"}, {"n": 213, "w": "break", "p": "breyk", "t": "kırmak", "d": "to make something separate into pieces", "e": "Be careful, don't break the glass.", "l": "A2"}, {"n": 214, "w": "receive", "p": "ri-siv", "t": "almak (teslim)", "d": "to get something that someone gives or sends you", "e": "I received your message.", "l": "B1"}, {"n": 215, "w": "agree", "p": "ı-gri", "t": "kabul etmek, hemfikir olmak", "d": "to have the same opinion as someone", "e": "I agree with you.", "l": "A2"}, {"n": 216, "w": "support", "p": "sı-port", "t": "desteklemek", "d": "to help someone or hold something so it does not fall", "e": "My family supports my decision.", "l": "B1"}, {"n": 217, "w": "hit", "p": "hit", "t": "vurmak", "d": "to touch something or someone quickly and hard", "e": "The ball hit the window.", "l": "B1"}, {"n": 218, "w": "produce", "p": "prı-dyus", "t": "üretmek", "d": "to make or grow something, often in large amounts", "e": "This factory produces cars.", "l": "B1"}, {"n": 219, "w": "cover", "p": "ka-vır", "t": "kapatmak, örtmek", "d": "to put something over something else to hide or protect it", "e": "Cover the food, please.", "l": "B1"}, {"n": 220, "w": "catch", "p": "keç", "t": "yakalamak", "d": "to take hold of something that is moving through the air", "e": "Catch the ball!", "l": "A2"}, {"n": 221, "w": "draw", "p": "dro", "t": "çizmek", "d": "to make a picture with a pencil or pen", "e": "My daughter loves to draw.", "l": "A1"}, {"n": 222, "w": "choose", "p": "çuz", "t": "seçmek", "d": "to pick one thing from several options", "e": "Choose whatever you like.", "l": "A2"}, {"n": 223, "w": "government", "p": "gav-ırn-mınt", "t": "hükümet", "d": "the group of people who control a country", "e": "The government announced new rules.", "l": "B1"}, {"n": 224, "w": "company", "p": "kam-pı-ni", "t": "şirket", "d": "a business that sells goods or services", "e": "I work for a small company.", "l": "A2"}, {"n": 225, "w": "group", "p": "grup", "t": "grup", "d": "a number of people or things together", "e": "We work in a small group.", "l": "A2"}, {"n": 226, "w": "community", "p": "kı-myu-nı-ti", "t": "topluluk", "d": "the people who live in one area or share something", "e": "This is a friendly community.", "l": "B1"}];
+const INTERVALS=[0,1,3,7,14,30,60],DAY=86400000,DAILY_NEW=10;
+const BASE={A1:0,A2:0,B1:1,B2:2,C1:3,C2:3};
+const TIER=['Sıradan','Nadir','Epik','Efsane'];
+let S={v:2,p:{},lp:{},m:{},day:{d:'',n:0,pick:[]},st:{last:'',n:0}};
+let tab='study',queue=[],cur=null,flipped=false,qz=null,qa=0,qc=0,filt=-1;
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(3,'0');
+const img=c=>(window.IMG||{})[c.n]||'';
+const today=()=>new Date().toISOString().slice(0,10);
+const yest=()=>new Date(Date.now()-DAY).toISOString().slice(0,10);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lapses=c=>S.lp[c.n]||0;
+const hard=c=>lapses(c)>=1;
+const tier=c=>Math.min(3,(BASE[c.l]||0)+(hard(c)?1:0));
+const mastery=c=>S.p[c.n]?S.p[c.n].b:-1;
+const owned=c=>!!S.p[c.n];
+const stars=c=>{const b=Math.max(0,mastery(c));return b?'★'.repeat(Math.min(b,5)):''};
+
+/* ---------- KAYIT ---------- */
+let ref=null,saveT=null;
+const setSt=t=>{document.getElementById('st').textContent=t};
+function snapData(s){if(!s)return null;const ex=typeof s.exists==='function'?s.exists():s.exists;if(ex===false)return null;return typeof s.data==='function'?s.data():(s.data||null)}
+function norm(d){
+  if(!d||typeof d!=='object'||!d.p||typeof d.p!=='object')return null;
+  const o=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
+  const day=o(d.day),st=o(d.st),p={};
+  for(const k in d.p){const v=d.p[k];if(v&&typeof v==='object')p[k]={b:+v.b||0,d:+v.d||0,n:+v.n||0}}
+  const v2=d.v===2;
+  return {v:2,p,lp:v2?o(d.lp):{},m:v2?o(d.m):{},
+    day:{d:typeof day.d==='string'?day.d:'',n:+day.n||0,pick:Array.isArray(day.pick)?day.pick.map(Number):[]},
+    st:{last:typeof st.last==='string'?st.last:'',n:+st.n||0}};
+}
+async function initStore(){
+  let local=null;try{local=norm(JSON.parse(localStorage.getItem('kk2')))}catch(e){}
+  let cloud=null;
+  try{
+    if(typeof claude!=='undefined'){
+      const t=new Promise((_,r)=>setTimeout(()=>r('zaman'),10000));
+      const go=(async()=>{
+        const db=await claude.use('db'),user=await claude.use('user');
+        if(!db||!user)return null;
+        const id=await user.id();
+        const r=db.doc('data/users/'+id+'/cards');
+        let d=null;try{d=norm(snapData(await r.get()))}catch(e){}
+        return {r,d};
+      })();
+      const res=await Promise.race([go,t]);
+      if(res){ref=res.r;cloud=res.d}
+    }
+  }catch(e){}
+  S=cloud||local||S;
+  setSt('📱 Bu telefonda kayıtlı · '+CARDS.length+' kart');try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+function save(){
+  try{localStorage.setItem('kk2',JSON.stringify(S))}catch(e){}
+  hdr();
+  if(!ref)return;
+  setSt('⏳ Kaydediliyor…');clearTimeout(saveT);
+  saveT=setTimeout(async()=>{try{await ref.set(JSON.parse(JSON.stringify(S)));setSt('☁️ Kaydedildi')}catch(e){setSt('⚠️ Bulut hatası, cihazda duruyor')}},800);
+}
+function hdr(){
+  const live=S.st.last===today()||S.st.last===yest()?S.st.n:0;
+  document.getElementById('c1').textContent=`🔥 ${live} gün`;
+  document.getElementById('c2').textContent=`Bugün ${Math.min(S.day.n||0,DAILY_NEW)}/${Math.max(DAILY_NEW,(S.day.pick||[]).length)} yeni`;
+}
+function touchStreak(){
+  if(S.st.last===today())return;
+  S.st={last:today(),n:S.st.last===yest()?S.st.n+1:1};
+}
+
+/* ---------- KART BİLEŞENLERİ ---------- */
+function chips(c){return `<div class="lvl">${esc(c.l)}</div><div class="rar t${tier(c)}">${TIER[tier(c)]}</div>`}
+function front(c,o={}){
+  const lg=c.w.length>14?' long':'';
+  return `<div class="gc g${tier(c)} ${o.sm?'sm':''} ${o.hide?'hide':''} ${o.sm&&!owned(c)?'lock':''}"><div class="art" style="background-image:url('${img(c)}')"></div>${chips(c)}
+   <div class="plate"><div class="wd${lg}">${esc(c.w)}</div><div class="pr">${esc(c.p)}</div><div class="ms">${stars(c)}${hard(c)?'<span class="hard">🔥 inatçı</span>':''}</div><button class="spk" data-say="${esc(c.w)}">🔊 Dinle</button></div></div>`;
+}
+function back(c){
+  const lg=c.w.length>14?' long':'';
+  return `<div class="gc back g${tier(c)}"><div class="in">
+   <div class="bh"><div class="th" style="background-image:url('${img(c)}')"></div><div><div class="wd${lg}">${esc(c.w)}</div><div class="pr">${esc(c.p)}</div><div class="tags"><span class="lvl" style="position:static">${esc(c.l)}</span><span class="t${tier(c)}">${TIER[tier(c)]}</span></div></div></div>
+   <div class="sec tr"><small>TÜRKÇE</small><b>${esc(c.t)}</b></div>
+   <div class="sec"><small>ENGLISH</small>${esc(c.d)}</div>
+   <div class="sec ex"><small>ÖRNEK CÜMLE</small>${esc(c.e)}<br><button class="spk" data-say="${esc(c.e)}">🔊 Cümleyi dinle</button></div>
+  </div></div>`;
+}
+const flipCard=(c,fl)=>`<div class="scene"><div class="flipper ${fl?'flip':''}" id="fl"><div class="face">${front(c)}</div><div class="face bk">${back(c)}</div></div></div>`;
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,''));u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}},true);
+function floatTxt(t){const d=document.createElement('div');d.className='float';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+
+/* ---------- ÇALIŞ ---------- */
+function pickNew(k){
+  const taken=new Set(S.day.pick),pool=shuf(CARDS.filter(c=>!S.p[c.n]&&!taken.has(c.n)));
+  S.day.pick=S.day.pick.concat(pool.slice(0,k).map(c=>c.n));
+}
+function buildQueue(){
+  const now=Date.now();
+  if(S.day.d!==today()){S.day={d:today(),n:0,pick:[]}}
+  if(S.day.pick.length===0)pickNew(DAILY_NEW);
+  const due=CARDS.filter(c=>S.p[c.n]&&S.p[c.n].d<=now);
+  const fresh=CARDS.filter(c=>S.day.pick.includes(c.n)&&!S.p[c.n]);
+  queue=shuf(due.concat(fresh));save();next();
+}
+function next(){cur=queue.shift()||null;flipped=false;render()}
+function miss(c){
+  // ilk bilememe: sadece not edilir. Sonraki gösterimde de bilinmezse inatçı olur
+  const m=(S.m[c.n]||0)+1;S.m[c.n]=m;
+  if(m>=2){S.lp[c.n]=(S.lp[c.n]||0)+1;return true}
+  return false;
+}
+let busy=false;
+function sparkle(){
+  const sc=document.querySelector('#app .scene');if(!sc)return;
+  sc.classList.add('glow');
+  const cols=['#FFD27A','#FF8A3D','#7B4DFF','#ffffff','#FFB98A'];
+  for(let i=0;i<30;i++){
+    const d=document.createElement('i'),a=Math.random()*Math.PI*2,r=1;const rx=150+Math.random()*80,ry=270+Math.random()*80;
+    d.className='spark'+(i%3?'':' st');
+    d.style.setProperty('--x',Math.cos(a)*rx+'px');d.style.setProperty('--y',Math.sin(a)*ry+'px');
+    d.style.setProperty('--c',cols[i%cols.length]);d.style.animationDelay=(Math.random()*.12)+'s';
+    sc.appendChild(d);
+  }
+}
+function answer(ok){
+  if(busy||!cur)return;busy=true;
+  const c=cur,now=Date.now(),isNew=!S.p[c.n],p=S.p[c.n]||{b:0,d:0,n:0};
+  if(isNew)S.day.n++;
+  touchStreak();
+  let became=false;
+  if(ok){S.m[c.n]=0;p.b=Math.min(p.b+1,INTERVALS.length-1);p.d=now+INTERVALS[p.b]*DAY}
+  else{
+    became=miss(c);
+    if(became)p.b=0;          // ikinci kez bilemedin: kutu başa döner
+    p.d=now+DAY;              // aynı oturumda tekrar gelmez, yarın gelir
+  }
+  p.n=(p.n||0)+1;S.p[c.n]=p;save();
+  document.querySelectorAll('#acts button').forEach(b=>b.disabled=true);
+  const sc=document.querySelector('#app .scene');
+  if(ok)sparkle();else if(sc)sc.classList.add('miss');
+  setTimeout(()=>{busy=false;if(became)floatTxt('🔥 İnatçı kart');next()},ok?800:720);
+}
+function studyView(app){
+  const now=Date.now(),due=CARDS.filter(c=>S.p[c.n]&&S.p[c.n].d<=now).length;
+  const got=CARDS.filter(owned).length;
+  let h=`<div class="stats"><div><b>${got}/${CARDS.length}</b>toplanan kart</div><div><b>${due}</b>tekrar bekliyor</div><div><b>${queue.length+(cur?1:0)}</b>sırada</div></div>`;
+  if(!cur){
+    const left=CARDS.filter(c=>!S.p[c.n]).length;
+    app.innerHTML=h+`<div class="empty"><div class="big">🏆</div><p><b>Şimdilik bu kadar!</b><br>Tekrarlar zamanı gelince burada olacak.</p>${left?'<button class="more" id="more">10 yeni kart daha</button>':''}</div>`;
+    const m=document.getElementById('more');if(m)m.onclick=()=>{pickNew(DAILY_NEW);save();buildQueue()};return}
+  h+=flipCard(cur,flipped)+`<div class="acts" id="acts" ${flipped?'':'hidden'}><button class="n" id="no">✗ Bilemedim</button><button class="y" id="yes">✓ Biliyorum</button></div><div class="hint">${flipped?(S.m[cur.n]?'Bunu geçen sefer bilememiştin':''):'Anlamı görmek için karta dokun'}${!S.p[cur.n]?' · yeni kart!':''}</div>`;
+  app.innerHTML=h;
+  const f=document.getElementById('fl');
+  f.onclick=()=>{flipped=!flipped;f.classList.toggle('flip',flipped);document.getElementById('acts').hidden=!flipped};
+  document.getElementById('yes').onclick=()=>answer(true);
+  document.getElementById('no').onclick=()=>answer(false);
+}
+
+/* ---------- KOLEKSİYON ---------- */
+function collView(app){
+  const cnt=t=>{const a=CARDS.filter(c=>tier(c)===t);return [a.filter(owned).length,a.length]};
+  const list=CARDS.filter(c=>filt<0||tier(c)===filt);
+  app.innerHTML=`<div class="info"><b>Kart nasıl toplanır?</b> Çalış sekmesinde bir kartı en az bir kez görünce koleksiyonuna girer (renkli olur).<br><b>Nadirlik neye göre?</b> Kelimenin İngilizce seviyesine göre: A1–A2 Sıradan, B1 Nadir, B2 Epik, C1 ve üstü Efsane. Bir kartı bilemezsen o gün bir daha gelmez, sonraki gün tekrar gelir. O zaman da bilemezsen kart 🔥 inatçı olur ve nadirliği bir kademe yükselir.</div>
+   <div class="rows"><button data-f="-1" class="${filt<0?'on':''}">Hepsi<small>${CARDS.filter(owned).length}/${CARDS.length}</small></button>${[0,1,2,3].map(t=>`<button data-f="${t}" class="t${t} ${filt===t?'on':''}">${TIER[t]}<small>${cnt(t)[0]}/${cnt(t)[1]}</small></button>`).join('')}</div>
+   <div class="grid">${list.map(c=>`<div class="cell" data-n="${c.n}">${front(c,{sm:1})}</div>`).join('')}</div>
+   <div class="info" style="margin-top:16px"><b>Yedek</b><br>İlerlemen bu telefonda saklanıyor. Telefon değiştirirsen ya da uygulamayı silersen kaybolmasın diye ara sıra yedek al.<div class="bk"><button id="bkx">💾 Yedek al</button><button id="bki">📂 Yedekten yükle</button></div><input type="file" id="bkf" accept=".json,application/json" hidden></div>`;
+  bindBackup();
+  app.querySelectorAll('.cell').forEach(e=>e.onclick=()=>openCard(+e.dataset.n));
+  app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filt=+b.dataset.f;collView(app)});
+}
+function bindBackup(){
+  document.getElementById('bkx').onclick=async()=>{
+    const name='kelime-kartlari-yedek-'+today()+'.json',blob=new Blob([JSON.stringify(S)],{type:'application/json'});
+    try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Kelime Kartları yedeği'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+  };
+  const f=document.getElementById('bkf');
+  document.getElementById('bki').onclick=()=>f.click();
+  f.onchange=async()=>{
+    try{const d=norm(JSON.parse(await f.files[0].text()));if(!d)throw 0;
+      if(!confirm('Yedek yüklensin mi? Şu anki ilerlemenin yerine geçecek.'))return;
+      S=d;save();floatTxt('✓ Yedek yüklendi');collView(document.getElementById('app'))}
+    catch(e){alert('Bu dosya geçerli bir yedek değil.')}
+    f.value='';
+  };
+}
+function openCard(n){
+  const c=CARDS.find(x=>x.n===n);let fl=false;
+  const bx=document.getElementById('ovc');bx.innerHTML=flipCard(c,false);document.getElementById('ov').classList.add('on');
+  const f=document.getElementById('fl');f.onclick=()=>{fl=!fl;f.classList.toggle('flip',fl)};
+}
+document.getElementById('ovx').onclick=()=>document.getElementById('ov').classList.remove('on');
+
+/* ---------- OYUN ---------- */
+let qmode='mix';
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function blankIn(s,w){
+  if(!s)return null;
+  const base=w.replace(/\(.*?\)/g,'').replace(/\.\.\.|…/g,'').replace(/[?!.,]+$/,'').replace(/\s+/g,' ').trim();
+  const toks=base.split(/[\s\/]+/).filter(t=>t.length>=3).sort((a,b)=>b.length-a.length);
+  for(const t of [base,...toks]){
+    const stem=t.length>4?t.replace(/(e|y|ed|es|s|ing)$/i,''):t;
+    const re=new RegExp('\\b'+reEsc(stem)+'[a-z]*','gi');
+    if(re.test(s))return s.replace(re,'_____');
+  }
+  return null;
+}
+function newQ(){
+  const c=CARDS[Math.floor(Math.random()*CARDS.length)];
+  const ex=blankIn(c.e,c.w),df=blankIn(c.d,c.w)||c.d;
+  let kind=qmode==='mix'?(Math.random()<.5?'ex':'df'):qmode;
+  if(kind==='ex'&&!ex)kind='df';
+  const clue=kind==='ex'?ex:df;
+  const opts=[c],pool=shuf(CARDS.filter(x=>x!==c&&x.w.toLowerCase()!==c.w.toLowerCase()));
+  // önce aynı seviyedeki kelimelerden çeldirici seç, daha zor olsun
+  const same=pool.filter(x=>x.l===c.l),rest=pool.filter(x=>x.l!==c.l);
+  for(const x of same.concat(rest)){if(opts.length>=4)break;opts.push(x)}
+  qz={c,opts:shuf(opts),chosen:null,kind,clue};
+}
+function quizView(app){
+  if(!qz)newQ();
+  const {c,opts,chosen,kind,clue}=qz;
+  const modes=[['mix','Karışık'],['df','Açıklama'],['ex','Cümle']];
+  app.innerHTML=`<div class="rows">${modes.map(m=>`<button data-m="${m[0]}" class="${qmode===m[0]?'on':''}">${m[1]}</button>`).join('')}</div>
+   <div class="score">Doğru: ${qc} / ${qa}${qa?` · %${Math.round(qc*100/qa)}`:''}</div>
+   <div class="qwrap"><div class="qimg">${front(c,{hide:1,sm:1})}</div>
+    <div class="clue"><small>${kind==='ex'?'BOŞLUĞA HANGİ KELİME GELİR?':'BU AÇIKLAMA HANGİ KELİME?'}</small><div class="ct ${kind}">${esc(clue).replace(/_____/g,'<span class="gap">_____</span>')}</div>
+    ${kind==='ex'?'':`<button class="spk2" data-say="${esc(c.d)}">🔊</button>`}</div></div>
+   <div class="opts">${opts.map(o=>`<button data-n="${o.n}" class="${chosen?(o===c?'good':(o.n===chosen?'bad':'')):''}" ${chosen?'disabled':''}>${chosen&&o===c?'✓ ':(chosen&&o.n===chosen?'✗ ':'')}${esc(o.w)}</button>`).join('')}</div>
+   ${chosen?`<div class="qinfo"><div class="tr">${esc(c.w)} = ${esc(c.t)}</div><div class="ex">${esc(kind==='ex'?c.d:c.e)}</div></div><button class="next" id="nx">Sonraki ▶</button>`:''}`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{qmode=b.dataset.m;newQ();quizView(app)});
+  app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    qz.chosen=+b.dataset.n;qa++;
+    if(qz.chosen===c.n){qc++;floatTxt('🎯 Doğru');if(S.m[c.n]){S.m[c.n]=0;save()}}else{miss(c);save()}
+    quizView(app);say(kind==='ex'?c.e:c.w);
+  });
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{newQ();quizView(app)};
+}
+
+function render(){
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  const app=document.getElementById('app');
+  try{if(tab==='study')studyView(app);else if(tab==='coll')collView(app);else quizView(app)}
+  catch(e){app.innerHTML=`<div class="empty"><div class="big">⚠️</div><p>Bir hata oldu: ${esc(e.message)}</p><button class="more" id="rst">Bugünkü sırayı sıfırla</button></div>`;
+    document.getElementById('rst').onclick=()=>{S.day={d:today(),n:0,pick:[]};save();buildQueue()}}
+}
+document.getElementById('nav').onclick=e=>{const b=e.target.closest('button[data-t]');if(!b)return;tab=b.dataset.t;if(tab==='study'){try{buildQueue()}catch(err){render()}}else render()};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(async()=>{await initStore();try{hdr();buildQueue()}catch(e){render()}})();
+</script></body></html>
